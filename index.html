@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Julian — Microsoft Excel Reporting &amp; Business Data Analysis</title>
+<meta name="description" content="Transforming raw business data into clear reports, powerful Excel dashboards, and actionable insights."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--sky:#0ea5e9;--blue:#2563eb;--navy:#0f172a;--muted:#64748b;--bg:#f0f9ff;--card:#fff;--border:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--navy);background:#fff;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #bae6fd}
+.brand strong{font-family:"Plus Jakarta Sans",sans-serif;font-size:1.05rem;display:block}
+.brand span{font-size:.72rem;color:var(--muted)}
+.nav-links{display:flex;gap:22px;font-size:.92rem;font-weight:500}
+.nav-links a:hover{color:var(--sky)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;font-weight:600;font-size:.92rem;border:none;cursor:pointer;transition:.2s}
+.btn-primary{background:linear-gradient(135deg,var(--sky),var(--blue));color:#fff;box-shadow:0 8px 24px rgba(14,165,233,.25)}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-secondary{background:#fff;border:1px solid var(--border);color:var(--navy)}
+.hero{padding:80px 0 60px;background:linear-gradient(180deg,#f0f9ff,#fff)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#e0f2fe;color:#0369a1;font-size:.78rem;font-weight:700;margin-bottom:18px}
+.hero h1{font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.15;margin-bottom:16px}
+.hero h1 em{font-style:normal;background:linear-gradient(95deg,#0284c7,#0ea5e9,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:520px;margin-bottom:14px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 14px 38px rgba(14,165,233,.08)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi div{background:#f8fafc;border-radius:12px;padding:14px}
+.kpi strong{display:block;font-size:1.2rem}
+.kpi span{font-size:.78rem;color:var(--muted)}
+.section{padding:72px 0}
+.section-alt{background:var(--bg);border-top:1px solid #bae6fd;border-bottom:1px solid #bae6fd}
+.section-tag{display:inline-block;padding:6px 12px;border-radius:999px;background:#e0f2fe;color:#0369a1;font-size:.75rem;font-weight:700;letter-spacing:.06em;margin-bottom:12px}
+.section h2{font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:12px}
+.section-lead{color:var(--muted);max-width:640px;margin-bottom:36px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.service{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px}
+.service h3{margin-bottom:8px;font-size:1.05rem}
+.service p{color:var(--muted);font-size:.9rem}
+.service ul{margin-top:12px;padding-left:18px;color:var(--muted);font-size:.88rem}
+.price{background:#fff;border:1px solid var(--border);border-radius:18px;padding:28px}
+.price.featured{border-color:var(--sky);box-shadow:0 22px 55px rgba(14,165,233,.16)}
+.price h3{font-size:1.2rem;margin-bottom:8px}
+.price .amt{font-size:2rem;font-weight:800;margin:12px 0}
+.price ul{list-style:none;margin:16px 0 24px}
+.price li{padding:6px 0;color:var(--muted);font-size:.9rem}
+.price li:before{content:"✓ ";color:var(--sky);font-weight:700}
+.about-portrait{display:flex;align-items:center;gap:14px;padding:16px;background:#fff;border:1px solid #bae6fd;border-radius:16px;margin-bottom:16px}
+.about-portrait img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #e0f2fe}
+.footer{background:#0f172a;color:#e2e8f0;padding:48px 0 24px}
+.footer a{color:#bae6fd}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;margin-bottom:28px}
+.footer-bottom{border-top:1px solid #1e293b;padding-top:18px;font-size:.85rem;color:#94a3b8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;padding:12px 16px;border-radius:999px;font-weight:600;box-shadow:0 10px 30px rgba(37,211,102,.35);z-index:60}
+@media(max-width:860px){.hero-grid,.grid-3,.grid-2,.footer-grid{grid-template-columns:1fr}.nav-links{display:none}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <img src="PLACEHOLDER_LOGO" alt="Julian"/>
+      <div><strong>Julian</strong><span>Excel Reporting &amp; Data Analysis</span></div>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="#pricing" style="padding:10px 16px;font-size:.85rem">Get Started</a>
+  </div>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Microsoft Excel Reporting &amp; Business Data Analysis Specialist</div>
+      <h1>Turn Your Business Data Into <em>Meaningful Insights.</em></h1>
+      <p>“Transforming Raw Business Data into Clear Reports, Powerful Dashboards &amp; Actionable Insights.”</p>
+      <p>I help businesses organize, analyze, and visualize their data using Microsoft Excel — from financial reporting to professional business dashboards.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">See My Work</a>
+        <a class="btn btn-secondary" href="#services">Explore Services</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="kpi">
+        <div><strong>$148,620</strong><span>Total Revenue · ↗ +18.4%</span></div>
+        <div><strong>$52,380</strong><span>Net Profit · ↗ +24.1%</span></div>
+        <div><strong>$96,240</strong><span>Total Expenses</span></div>
+        <div><strong>35.2%</strong><span>Profit Margin · Above target</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="about">
+  <div class="container grid-2">
+    <div>
+      <span class="section-tag">ABOUT MY SERVICES</span>
+      <h2>Excel Solutions That Help Businesses Make Better Decisions.</h2>
+      <p class="section-lead">I specialize in Microsoft Excel reporting, financial analysis, sales performance tracking, business data analysis, and professional dashboard creation.</p>
+      <p style="color:var(--muted)">My goal is to transform raw business data into organized reports and meaningful insights that help businesses understand their performance.</p>
+    </div>
+    <div>
+      <div class="about-portrait">
+        <img src="PLACEHOLDER_LOGO" alt="Julian"/>
+        <div><strong>Julian</strong><div style="color:var(--muted);font-size:.88rem">Excel Reporting &amp; Data Analysis Specialist</div></div>
+      </div>
+      <div class="card" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;border:none">
+        <div style="opacity:.85;font-size:.75rem;font-weight:700;letter-spacing:.08em">CORE FOCUS</div>
+        <h3 style="margin:8px 0;color:#fff">Reporting, Analysis &amp; Dashboards</h3>
+        <p style="opacity:.9;font-size:.92rem">Built specifically inside Microsoft Excel so your team can open, review, filter, and share workbooks without complex software.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" id="services">
+  <div class="container">
+    <span class="section-tag">MY EXCEL SERVICES</span>
+    <h2>Analytical Services Built for Business Growth</h2>
+    <p class="section-lead">Focused exclusively on Microsoft Excel reporting, financial calculations, performance analysis, and executive dashboards.</p>
+    <div class="grid-3">
+      <article class="service"><h3>Financial Reporting</h3><p>Accurate financial summaries for revenue, costs, and profitability.</p><ul><li>P&amp;L Statements</li><li>Expense Reports</li><li>Margin Analysis</li></ul></article>
+      <article class="service"><h3>Sales Reporting &amp; Analysis</h3><p>Track revenue across periods, products, and categories.</p><ul><li>Monthly Sales Reports</li><li>Product-wise Analysis</li><li>Trend Tracking</li></ul></article>
+      <article class="service"><h3>Business Data Analysis</h3><p>Deep numerical analysis uncovering growth drivers and KPI trends.</p><ul><li>KPI Tracking</li><li>Profitability Analysis</li><li>Insights Reports</li></ul></article>
+      <article class="service"><h3>Excel Dashboard &amp; Visualization</h3><p>Clean interactive executive dashboards with charts and KPI cards.</p><ul><li>KPI Dashboards</li><li>Interactive Charts</li><li>Executive Layouts</li></ul></article>
+      <article class="service"><h3>E-commerce Reporting</h3><p>Store-level reporting for online retailers tracking orders and margins.</p><ul><li>Order Performance</li><li>Category Reports</li><li>Revenue Analysis</li></ul></article>
+      <article class="service"><h3>Excel Data Management</h3><p>Clean, organize, and structure raw datasets for reliable analysis.</p><ul><li>Data Cleaning</li><li>Validation</li><li>Formatting</li></ul></article>
+    </div>
+  </div>
+</section>
+<section class="section" id="pricing">
+  <div class="container">
+    <span class="section-tag">TRANSPARENT PRICING</span>
+    <h2>Choose the Right Reporting Package</h2>
+    <p class="section-lead">Clear packages designed for one-time projects or ongoing monthly reporting.</p>
+    <div class="grid-2">
+      <div class="price">
+        <h3>One-Time Project</h3>
+        <p style="color:var(--muted)">Perfect for a single report, dashboard, or analysis workbook.</p>
+        <div class="amt">Custom</div>
+        <ul>
+          <li>Financial or sales report</li>
+          <li>Dashboard design</li>
+          <li>Clean source data structure</li>
+          <li>Email support during delivery</li>
+        </ul>
+        <a class="btn btn-secondary" href="mailto:juliangrey.me@gmail.com?subject=Excel%20One-Time%20Project">Order One-Time Service</a>
+      </div>
+      <div class="price featured">
+        <h3>Monthly Retainer</h3>
+        <p style="color:var(--muted)">Ongoing weekly/monthly Excel reporting for growing businesses.</p>
+        <div class="amt">3 slots only</div>
+        <ul>
+          <li>Weekly business reporting</li>
+          <li>Financial &amp; sales analysis</li>
+          <li>Dashboard updates</li>
+          <li>1-Day free trial available</li>
+        </ul>
+        <a class="btn btn-primary" href="mailto:juliangrey.me@gmail.com?subject=Excel%20Monthly%20Package">Choose Monthly Package</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" id="contact">
+  <div class="container" style="text-align:center;max-width:640px">
+    <span class="section-tag">GET IN TOUCH</span>
+    <h2>Let's Turn Your Data Into Business Insights.</h2>
+    <p class="section-lead" style="margin-left:auto;margin-right:auto">Email or WhatsApp to discuss your reporting needs. I reply with clear next steps and package options.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+      <a class="btn btn-primary" href="mailto:juliangrey.me@gmail.com?subject=Excel%20Reporting%20Service%20Inquiry">juliangrey.me@gmail.com</a>
+      <a class="btn btn-secondary" href="https://wa.me/8801304760425" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="brand" style="margin-bottom:12px">
+        <img src="PLACEHOLDER_LOGO" alt="Julian"/>
+        <div><strong style="color:#fff">Julian</strong><span style="color:#94a3b8">Excel Reporting &amp; Data Analysis</span></div>
+      </div>
+      <p style="color:#94a3b8;font-size:.9rem">Transforming raw business data into clear reports, powerful dashboards, and actionable insights.</p>
+    </div>
+    <div>
+      <h4 style="margin-bottom:12px;color:#fff">Navigation</h4>
+      <div style="display:grid;gap:8px;color:#94a3b8"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div>
+    </div>
+    <div>
+      <h4 style="margin-bottom:12px;color:#fff">Direct Contact</h4>
+      <div style="display:grid;gap:8px;color:#94a3b8">
+        <a href="mailto:juliangrey.me@gmail.com">juliangrey.me@gmail.com</a>
+        <a href="https://wa.me/8801304760425" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; <span id="y">2026</span> Julian. All rights reserved.</span>
+    <span>Microsoft Excel Reporting &amp; Data Analysis</span>
+  </div>
+</footer>
+<a class="wa" href="https://wa.me/8801304760425" target="_blank" rel="noopener">Chat on WhatsApp</a>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
