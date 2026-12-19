@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+import base64
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+repo = root.parent
+manifest = (root / 'manifest.txt').read_text().strip().splitlines()
+for line in manifest:
+    if not line.strip():
+        continue
+    dest, src = line.split('|')
+    data = base64.b64decode((root / src).read_text().strip())
+    out = repo / dest
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(data)
+    print('wrote', dest, len(data))
+print('decode complete')

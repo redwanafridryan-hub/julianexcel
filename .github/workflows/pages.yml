@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Decode site files from base64
+        run: python3 build/decode.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
