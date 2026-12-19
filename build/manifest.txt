@@ -1,6 +1,1 @@
-index.html|index.html.b64
-styles.css|styles.css.b64
-app.js|app.js.b64
-assets/julian-logo.jpg|assets__julian-logo.jpg.b64
-assets/analytics-visual.jpg|assets__analytics-visual.jpg.b64
-assets/financial-visual.jpg|assets__financial-visual.jpg.b64
+index.html|index.b64
